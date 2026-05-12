@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>论文翻译 - 中文 PDF 一键生成</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">📄</span>
+                <h1>论文翻译</h1>
+            </div>
+            <p class="subtitle">输入论文链接或论文名，一键翻译为中文 PDF</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="input-group">
+                    <input type="text" id="paperInput" 
+                           placeholder="输入 arXiv 链接、论文 ID 或论文名称..."
+                           autocomplete="off">
+                    <button id="translateBtn" onclick="handleSubmit()">
+                        <span class="btn-text">翻译论文</span>
+                        <span class="btn-loading" style="display:none">处理中...</span>
+                    </button>
+                </div>
+                <div class="options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="translateFull">
+                        <span>翻译全文（含附录）</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 搜索结果 -->
+            <div id="searchResults" class="search-results" style="display:none">
+                <div class="search-header">
+                    <span>🔍 找到以下论文，请选择一篇：</span>
+                    <button class="close-btn" onclick="hideSearchResults()">✕</button>
+                </div>
+                <div id="searchList" class="search-list"></div>
+            </div>
+
+            <!-- 进度 -->
+            <div id="progressSection" class="progress-section" style="display:none">
+                <div class="progress-header">
+                    <span id="statusText" class="status-text">准备中...</span>
+                    <span id="progressPercent" class="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="step" id="step1">
+                        <span class="step-icon">📥</span>
+                        <span class="step-text">下载源码</span>
+                    </div>
+                    <div class="step" id="step2">
+                        <span class="step-icon">🌐</span>
+                        <span class="step-text">AI 翻译</span>
+                    </div>
+                    <div class="step" id="step3">
+                        <span class="step-icon">⚙️</span>
+                        <span class="step-text">编译 PDF</span>
+                    </div>
+                    <div class="step" id="step4">
+                        <span class="step-icon">✅</span>
+                        <span class="step-text">完成</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 结果 -->
+            <div id="resultSection" class="result-section" style="display:none">
+                <div class="result-card">
+                    <div class="result-icon">🎉</div>
+                    <h3>翻译完成！</h3>
+                    <p id="resultPaperName" class="result-paper-name"></p>
+                    <a id="downloadBtn" class="download-btn" href="#" download>
+                        📥 下载中文 PDF
+                    </a>
+                    <div style="margin-top: 1.5rem;">
+                        <button class="another-btn" onclick="resetUI()">翻译另一篇</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 错误 -->
+            <div id="errorSection" class="error-section" style="display:none">
+                <div class="error-card">
+                    <div class="error-icon">❌</div>
+                    <h3>翻译失败</h3>
+                    <p id="errorText"></p>
+                    <button class="retry-btn" onclick="resetUI()">重试</button>
+                </div>
+            </div>
+
+            <!-- 功能说明 -->
+            <section class="features">
+                <h2>为什么选择我们？</h2>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <div class="feature-icon">📐</div>
+                        <h3>完美排版</h3>
+                        <p>基于 LaTeX 源码翻译编译，公式、图表、引用完整保留</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎯</div>
+                        <h3>精准翻译</h3>
+                        <p>AI 智能翻译，保留学术术语，译文流畅自然</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <h3>一键完成</h3>
+                        <p>输入论文名或链接，几分钟后即可下载中文 PDF</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🔗</div>
+                        <h3>多种输入</h3>
+                        <p>支持 arXiv 链接、论文 ID、论文标题搜索</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by AI · 基于 arXiv LaTeX 源码的智能翻译</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
